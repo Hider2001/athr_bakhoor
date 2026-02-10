@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أثر | بخور فاخر</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@200;300;400;500;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        :root {
+            --gold: #D4A84B;
+            --gold-dark: #8B6914;
+            --gold-gradient: linear-gradient(135deg, #D4A84B, #8B6914);
+            --gold-glow: rgba(212, 168, 75, 0.25);
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #1A1512;
+            --bg-secondary: #231C15;
+            --bg-tertiary: #2D231A;
+            --bg-gradient: linear-gradient(180deg, #1A1512 0%, #3D2E1A 50%, #6B4E2A 100%);
+            --text-primary: #F5EDE0;
+            --text-secondary: #C4A882;
+            --text-muted: #8A7560;
+            --card-bg: rgba(45, 35, 26, 0.85);
+            --card-border: rgba(212, 168, 75, 0.12);
+            --card-hover-border: rgba(212, 168, 75, 0.4);
+            --nav-bg: rgba(26, 21, 18, 0.88);
+            --shadow-color: rgba(0, 0, 0, 0.5);
+            --overlay-bg: rgba(10, 8, 6, 0.92);
+            --smoke-r: 212; --smoke-g: 168; --smoke-b: 75;
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #F5EDE0;
+            --bg-secondary: #EDE4D3;
+            --bg-tertiary: #E5DBC8;
+            --bg-gradient: linear-gradient(180deg, #F5EDE0 0%, #EDE4D3 50%, #E5DBC8 100%);
+            --text-primary: #1A1512;
+            --text-secondary: #5C4023;
+            --text-muted: #8A7560;
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --card-border: rgba(139, 105, 20, 0.12);
+            --card-hover-border: rgba(139, 105, 20, 0.4);
+            --nav-bg: rgba(245, 237, 224, 0.88);
+            --shadow-color: rgba(26, 21, 18, 0.12);
+            --overlay-bg: rgba(245, 237, 224, 0.95);
+            --smoke-r: 139; --smoke-g: 105; --smoke-b: 20;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html {
+            scroll-behavior: smooth;
+            scrollbar-width: thin;
+            scrollbar-color: var(--gold) var(--bg-secondary);
+        }
+        html::-webkit-scrollbar { width: 6px; }
+        html::-webkit-scrollbar-track { background: var(--bg-secondary); }
+        html::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.8;
+            transition: background 0.6s, color 0.6s;
+        }
+
+        /* ============ LOADER ============ */
+        #loader {
+            position: fixed; inset: 0; z-index: 9999;
+            background: #1A1512;
+            display: flex; align-items: center; justify-content: center;
+            flex-direction: column; gap: 1.5rem;
+            transition: opacity 0.8s, visibility 0.8s;
+        }
+        #loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+        #loader .loader-logo {
+            width: 180px;
+            height: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 4px 16px rgba(212, 168, 75, 0.5));
+            animation: logoFloat 2s ease-in-out infinite;
+        }
+        @keyframes logoFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        #loader .loader-bar {
+            width: 120px; height: 2px; background: rgba(212,168,75,0.2); border-radius: 2px; overflow: hidden;
+        }
+        #loader .loader-bar::after {
+            content: ''; display: block; width: 40%; height: 100%;
+            background: var(--gold-gradient); border-radius: 2px;
+            animation: loaderSlide 1s ease-in-out infinite;
+        }
+        @keyframes loaderSlide {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(350%); }
+        }
+
+        /* ============ NAV ============ */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 1.1rem 2.5rem;
+            background: var(--nav-bg);
+            backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid var(--card-border);
+            display: flex; justify-content: space-between; align-items: center;
+            transition: all 0.4s;
+        }
+        nav.scrolled { padding: 0.7rem 2.5rem; box-shadow: 0 4px 40px var(--shadow-color); }
+
+        .nav-logo {
+            cursor: pointer; user-select: none;
+            display: flex; align-items: center;
+        }
+        .nav-logo img {
+            height: 50px;
+            width: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 2px 8px rgba(212, 168, 75, 0.3));
+            transition: transform 0.3s;
+        }
+        .nav-logo:hover img {
+            transform: scale(1.05);
+        }
+        .nav-center { display: flex; gap: 2.2rem; list-style: none; align-items: center; }
+        .nav-center a {
+            text-decoration: none; color: var(--text-secondary); font-weight: 500;
+            font-size: 0.95rem; position: relative; transition: color 0.3s; padding: 0.3rem 0;
+        }
+        .nav-center a::after {
+            content: ''; position: absolute; bottom: -2px; right: 0; width: 0; height: 2px;
+            background: var(--gold-gradient); transition: width 0.35s cubic-bezier(.4,0,.2,1); border-radius: 1px;
+        }
+        .nav-center a:hover { color: var(--gold); }
+        .nav-center a:hover::after { width: 100%; }
+
+        .nav-actions { display: flex; align-items: center; gap: 0.8rem; }
+        .theme-toggle {
+            background: none; border: 1.5px solid var(--card-border); color: var(--gold);
+            width: 42px; height: 42px; border-radius: 50%; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1rem; transition: all 0.4s;
+        }
+        .theme-toggle:hover {
+            border-color: var(--gold); background: var(--gold-glow); transform: rotate(180deg);
+        }
+
+        .hamburger {
+            display: none; flex-direction: column; gap: 5px;
+            background: none; border: none; cursor: pointer; padding: 5px; z-index: 1100;
+        }
+        .hamburger span {
+            width: 24px; height: 2px; background: var(--gold);
+            transition: all 0.3s; display: block; border-radius: 1px;
+        }
+        .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+        .mobile-overlay {
+            display: none; position: fixed; inset: 0; z-index: 1050;
+            background: var(--overlay-bg); backdrop-filter: blur(30px);
+            flex-direction: column; align-items: center; justify-content: center; gap: 2.5rem;
+        }
+        .mobile-overlay.active { display: flex; animation: fadeIn 0.3s ease; }
+        .mobile-overlay a {
+            text-decoration: none; color: var(--text-primary); font-size: 1.5rem;
+            font-weight: 600; transition: color 0.3s;
+        }
+        .mobile-overlay a:hover { color: var(--gold); }
+
+        @media (max-width: 860px) {
+            .nav-center { display: none; }
+            .hamburger { display: flex; }
+        }
+
+        /* ============ HERO ============ */
+        .hero {
+            position: relative; min-height: 100vh; display: flex;
+            flex-direction: column; align-items: center; justify-content: center;
+            text-align: center; overflow: hidden; background: var(--bg-gradient);
+        }
+        #smokeCanvas {
+            position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+        }
+        .hero-content { position: relative; z-index: 2; padding: 2rem; }
+        .hero-ornament {
+            font-size: 1rem; color: var(--gold); letter-spacing: 12px; opacity: 0.5;
+            margin-bottom: 1rem; opacity: 0;
+            animation: fadeUp 1.2s ease 0.2s forwards;
+        }
+        .hero-logo {
+            width: 280px;
+            height: auto;
+            object-fit: contain;
+            margin-bottom: 1rem;
+            opacity: 0;
+            filter: drop-shadow(0 8px 24px rgba(212, 168, 75, 0.4));
+            animation: heroTitle 1.5s cubic-bezier(.16,1,.3,1) 0.4s forwards;
+        }
+        .hero-subtitle {
+            font-size: 1.6rem; color: var(--text-secondary); font-weight: 300;
+            letter-spacing: 6px; margin-bottom: 1.2rem; opacity: 0;
+            animation: fadeUp 1.4s ease 0.9s forwards;
+        }
+        .hero-line {
+            width: 60px; height: 2px; background: var(--gold-gradient);
+            margin: 0 auto 1.5rem; border-radius: 1px; opacity: 0;
+            animation: fadeUp 1s ease 1.2s forwards;
+        }
+        .hero-desc {
+            font-size: 1.1rem; color: var(--text-muted); max-width: 550px;
+            margin: 0 auto 2.5rem; opacity: 0;
+            animation: fadeUp 1.4s ease 1.4s forwards;
+        }
+        .hero-cta {
+            display: inline-block; padding: 1rem 3rem;
+            background: var(--gold-gradient); color: #1A1512; text-decoration: none;
+            font-weight: 700; font-size: 1rem; border-radius: 50px;
+            transition: all 0.4s; border: none; cursor: pointer; opacity: 0;
+            animation: fadeUp 1.4s ease 1.7s forwards;
+            font-family: 'Tajawal', sans-serif;
+        }
+        .hero-cta:hover {
+            transform: translateY(-4px); box-shadow: 0 15px 40px rgba(212,168,75,0.35);
+            filter: brightness(1.1);
+        }
+        .hero-scroll-hint {
+            position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+            z-index: 2; display: flex; flex-direction: column; align-items: center;
+            gap: 0.5rem; opacity: 0; animation: fadeUp 1s ease 2.2s forwards;
+        }
+        .hero-scroll-hint span {
+            font-size: 0.75rem; color: var(--text-muted); letter-spacing: 2px;
+        }
+        .scroll-arrow {
+            width: 20px; height: 20px; border-left: 2px solid var(--gold);
+            border-bottom: 2px solid var(--gold); transform: rotate(-45deg);
+            animation: scrollBounce 2s ease-in-out infinite;
+        }
+        @keyframes scrollBounce {
+            0%,100% { transform: rotate(-45deg) translate(0,0); opacity:0.4; }
+            50% { transform: rotate(-45deg) translate(-5px,5px); opacity:1; }
+        }
+        @keyframes heroTitle {
+            from { opacity:0; transform: translateY(50px) scale(0.92); }
+            to { opacity:1; transform: translateY(0) scale(1); }
+        }
+        @keyframes fadeUp {
+            from { opacity:0; transform: translateY(25px); }
+            to { opacity:1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity:0; }
+            to { opacity:1; }
+        }
+
+        /* ============ SECTIONS COMMON ============ */
+        section { padding: 7rem 2rem; position: relative; }
+        .section-header { text-align: center; margin-bottom: 4rem; }
+        .section-ornament {
+            font-size: 0.9rem; color: var(--gold); letter-spacing: 10px; opacity: 0.4; margin-bottom: 0.8rem;
+        }
+        .section-title {
+            font-family: 'Amiri', serif; font-size: 3.2rem; font-weight: 700;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            margin-bottom: 0.8rem;
+        }
+        .section-divider {
+            display: flex; align-items: center; justify-content: center; gap: 1rem; margin-bottom: 1rem;
+        }
+        .section-divider-line { width: 70px; height: 1px; background: var(--gold); opacity: 0.3; }
+        .section-divider-dot { width: 6px; height: 6px; background: var(--gold); transform: rotate(45deg); opacity: 0.5; }
+        .section-desc {
+            color: var(--text-muted); font-size: 1.05rem; max-width: 550px; margin: 0 auto;
+        }
+
+        /* ============ FEATURES ============ */
+        .features-section { background: var(--bg-secondary); }
+        .features-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
+            max-width: 1100px; margin: 0 auto;
+        }
+        .feature-card {
+            background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 20px;
+            padding: 2.5rem 2rem; text-align: center; transition: all 0.5s cubic-bezier(.16,1,.3,1);
+            backdrop-filter: blur(10px); position: relative; overflow: hidden;
+        }
+        .feature-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: var(--gold-gradient); transform: scaleX(0); transition: transform 0.5s;
+            transform-origin: right;
+        }
+        .feature-card:hover::before { transform: scaleX(1); transform-origin: left; }
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--card-hover-border);
+            box-shadow: 0 25px 50px var(--shadow-color);
+        }
+        .feature-icon {
+            width: 72px; height: 72px; border-radius: 50%; background: var(--gold-glow);
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 1.5rem; font-size: 1.7rem; color: var(--gold); transition: all 0.4s;
+        }
+        .feature-card:hover .feature-icon {
+            background: var(--gold-gradient); color: #1A1512; transform: scale(1.12) rotate(5deg);
+        }
+        .feature-card h3 {
+            font-size: 1.2rem; font-weight: 700; margin-bottom: 0.8rem; color: var(--text-primary);
+        }
+        .feature-card p { color: var(--text-muted); font-size: 0.92rem; line-height: 1.9; }
+
+        /* ============ PRODUCTS ============ */
+        .products-section { background: var(--bg-primary); }
+        .products-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
+            max-width: 1100px; margin: 0 auto;
+        }
+        .product-card {
+            background: var(--card-bg); border: 1px solid var(--card-border);
+            border-radius: 20px; overflow: hidden; cursor: pointer;
+            transition: all 0.5s cubic-bezier(.16,1,.3,1); backdrop-filter: blur(10px);
+        }
+        .product-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 30px 60px var(--shadow-color);
+            border-color: var(--card-hover-border);
+        }
+        .product-image { height: 200px; position: relative; overflow: hidden; }
+        .product-art {
+            width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+            transition: transform 0.7s cubic-bezier(.16,1,.3,1);
+        }
+        .product-card:hover .product-art { transform: scale(1.12); }
+        .product-art-icon { font-size: 3.5rem; opacity: 0.35; filter: grayscale(0.3); }
+        .product-badge {
+            position: absolute; top: 1rem; right: 1rem;
+            background: var(--gold-gradient); color: #1A1512;
+            padding: 0.25rem 0.9rem; border-radius: 20px; font-size: 0.75rem; font-weight: 700;
+        }
+        .product-info { padding: 1.5rem 1.8rem; }
+        .product-info h3 {
+            font-family: 'Amiri', serif; font-size: 1.35rem; font-weight: 700;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            margin-bottom: 0.4rem;
+        }
+        .product-info p {
+            color: var(--text-muted); font-size: 0.88rem; margin-bottom: 1rem; line-height: 1.7;
+        }
+        .product-btn {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            color: var(--gold); font-weight: 600; font-size: 0.88rem;
+            background: none; border: none; cursor: pointer; font-family: 'Tajawal', sans-serif;
+            transition: gap 0.3s;
+        }
+        .product-btn:hover { gap: 0.9rem; }
+        .product-btn i { font-size: 0.75rem; transition: transform 0.3s; }
+        .product-btn:hover i { transform: translateX(-3px); }
+
+        /* ============ MODAL ============ */
+        .modal-overlay {
+            position: fixed; inset: 0; z-index: 2000;
+            background: var(--overlay-bg); backdrop-filter: blur(16px);
+            display: flex; align-items: center; justify-content: center; padding: 2rem;
+            opacity: 0; visibility: hidden; pointer-events: none;
+            transition: opacity 0.45s, visibility 0.45s;
+        }
+        .modal-overlay.active { opacity: 1; visibility: visible; pointer-events: auto; }
+        .modal {
+            background: var(--bg-tertiary); border: 1px solid var(--card-border);
+            border-radius: 24px; max-width: 680px; width: 100%; max-height: 88vh;
+            overflow-y: auto; position: relative;
+            transform: translateY(40px) scale(0.94);
+            transition: transform 0.5s cubic-bezier(.16,1,.3,1);
+            scrollbar-width: thin; scrollbar-color: var(--gold) transparent;
+        }
+        .modal-overlay.active .modal { transform: translateY(0) scale(1); }
+        .modal::-webkit-scrollbar { width: 4px; }
+        .modal::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+        .modal-header-img {
+            height: 220px; position: relative; overflow: hidden; border-radius: 24px 24px 0 0;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .modal-header-icon { font-size: 5rem; opacity: 0.25; }
+        .modal-header-gradient {
+            position: absolute; bottom: 0; left: 0; right: 0; height: 80px;
+            background: linear-gradient(transparent, var(--bg-tertiary));
+        }
+        .modal-close {
+            position: absolute; top: 1rem; left: 1rem; width: 40px; height: 40px;
+            border-radius: 50%; background: rgba(0,0,0,0.45); backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.1); color: white; font-size: 1rem;
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+            z-index: 10; transition: all 0.3s;
+        }
+        .modal-close:hover { background: var(--gold); color: #1A1512; transform: rotate(90deg); }
+
+        .modal-body { padding: 2rem 2.5rem 2.5rem; }
+        .modal-title {
+            font-family: 'Amiri', serif; font-size: 2.2rem; font-weight: 700;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            margin-bottom: 0.3rem;
+        }
+        .modal-category {
+            color: var(--gold); font-size: 0.88rem; font-weight: 600;
+            margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem; opacity: 0.8;
+        }
+        .modal-divider {
+            width: 40px; height: 2px; background: var(--gold-gradient); border-radius: 1px; margin-bottom: 1.5rem;
+        }
+        .modal-story {
+            color: var(--text-secondary); font-size: 1.05rem; line-height: 2.1; margin-bottom: 2rem;
+        }
+        .modal-tags-title {
+            font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;
+            letter-spacing: 2px; margin-bottom: 0.8rem;
+        }
+        .modal-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+        .modal-tag {
+            padding: 0.4rem 1rem; border: 1px solid var(--card-border); border-radius: 20px;
+            font-size: 0.82rem; color: var(--text-muted); background: var(--card-bg);
+            transition: all 0.3s;
+        }
+        .modal-tag:hover { border-color: var(--gold); color: var(--gold); }
+
+        /* ============ ABOUT ============ */
+        .about-section { background: var(--bg-secondary); }
+        .about-grid {
+            max-width: 1100px; margin: 0 auto;
+            display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; align-items: center;
+        }
+        .about-visual {
+            position: relative; aspect-ratio: 1; border-radius: 24px; overflow: hidden;
+            background: var(--bg-tertiary); border: 1px solid var(--card-border);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .about-circles { position: absolute; inset: 0; }
+        .about-circle {
+            position: absolute; border-radius: 50%; border: 1.5px solid var(--gold);
+            top: 50%; left: 50%; transform: translate(-50%, -50%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+        .about-circle:nth-child(1) { width: 85%; height: 85%; opacity: 0.15; }
+        .about-circle:nth-child(2) { width: 60%; height: 60%; opacity: 0.25; animation-delay: 0.7s; }
+        .about-circle:nth-child(3) { width: 35%; height: 35%; opacity: 0.4; animation-delay: 1.4s; }
+        @keyframes pulse {
+            0%,100% { transform: translate(-50%,-50%) scale(1); }
+            50% { transform: translate(-50%,-50%) scale(1.08); }
+        }
+        .about-visual-logo {
+            width: 160px;
+            height: auto;
+            object-fit: contain;
+            position: relative;
+            z-index: 2;
+            filter: drop-shadow(0 4px 16px rgba(212, 168, 75, 0.3));
+        }
+        .about-content h3 {
+            font-family: 'Amiri', serif; font-size: 1.7rem; color: var(--gold); margin-bottom: 1.2rem;
+        }
+        .about-content p {
+            color: var(--text-secondary); margin-bottom: 1.5rem; line-height: 2.1; font-size: 1.02rem;
+        }
+        .about-stats {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+            margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--card-border);
+        }
+        .stat-item { text-align: center; }
+        .stat-number {
+            font-family: 'Amiri', serif; font-size: 2.4rem; font-weight: 700;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            line-height: 1.2;
+        }
+        .stat-label { font-size: 0.82rem; color: var(--text-muted); margin-top: 0.3rem; }
+
+        /* ============ CONTACT ============ */
+        .contact-section { background: var(--bg-primary); }
+        .contact-wrapper { max-width: 900px; margin: 0 auto; text-align: center; }
+        .contact-desc {
+            color: var(--text-secondary); font-size: 1.08rem; margin-bottom: 3.5rem; line-height: 1.9;
+        }
+        .social-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1.5rem;
+        }
+        .social-card {
+            background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 20px;
+            padding: 2rem 1.5rem; text-align: center; transition: all 0.5s cubic-bezier(.16,1,.3,1);
+            text-decoration: none; color: var(--text-primary); backdrop-filter: blur(10px);
+            cursor: pointer; display: block;
+        }
+        .social-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--card-hover-border);
+            box-shadow: 0 20px 50px var(--shadow-color);
+        }
+        .social-icon-wrap {
+            width: 56px; height: 56px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 1rem; font-size: 1.4rem; transition: all 0.4s;
+        }
+        .social-card:hover .social-icon-wrap { transform: scale(1.15) rotate(5deg); }
+        .social-card h4 { font-weight: 700; font-size: 0.95rem; margin-bottom: 0.2rem; }
+        .social-card p { font-size: 0.8rem; color: var(--text-muted); }
+
+        .ig-icon { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); color: #fff; }
+        .tw-icon { background: #000; color: #fff; }
+        .wa-icon { background: #25D366; color: #fff; }
+        .sc-icon { background: #FFFC00; color: #1A1512; }
+        .tt-icon { background: #010101; color: #fff; border: 1px solid rgba(255,255,255,0.15); }
+
+        /* ============ FOOTER ============ */
+        footer {
+            background: var(--bg-tertiary); border-top: 1px solid var(--card-border);
+            padding: 3.5rem 2rem; text-align: center;
+        }
+        .footer-logo {
+            margin-bottom: 1.2rem;
+            display: flex;
+            justify-content: center;
+        }
+        .footer-logo img {
+            height: 70px;
+            width: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 2px 12px rgba(212, 168, 75, 0.25));
+        }
+        .footer-links {
+            display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin-bottom: 1.5rem;
+        }
+        .footer-links a {
+            color: var(--text-muted); text-decoration: none; font-size: 0.88rem; transition: color 0.3s;
+        }
+        .footer-links a:hover { color: var(--gold); }
+        .footer-copy { color: var(--text-muted); font-size: 0.82rem; opacity: 0.6; }
+
+        /* ============ SCROLL ANIMATIONS ============ */
+        .reveal { opacity: 0; transition: all 0.9s cubic-bezier(.16,1,.3,1); }
+        .reveal.visible { opacity: 1; }
+
+        .rv-up { transform: translateY(70px); }
+        .rv-up.visible { transform: translateY(0); }
+
+        .rv-down { transform: translateY(-70px); }
+        .rv-down.visible { transform: translateY(0); }
+
+        .rv-right { transform: translateX(-80px); }
+        .rv-right.visible { transform: translateX(0); }
+
+        .rv-left { transform: translateX(80px); }
+        .rv-left.visible { transform: translateX(0); }
+
+        .rv-scale { transform: scale(0.75); }
+        .rv-scale.visible { transform: scale(1); }
+
+        .rv-rotate { transform: translateY(50px) rotate(6deg); }
+        .rv-rotate.visible { transform: translateY(0) rotate(0); }
+
+        .rv-flip { transform: perspective(800px) rotateY(25deg) translateX(40px); }
+        .rv-flip.visible { transform: perspective(800px) rotateY(0) translateX(0); }
+
+        .rv-bounce { transform: translateY(100px) scale(0.6); }
+        .rv-bounce.visible {
+            transform: translateY(0) scale(1);
+            transition-timing-function: cubic-bezier(.34,1.56,.64,1);
+        }
+
+        .rv-blur { filter: blur(12px); transform: translateY(30px); }
+        .rv-blur.visible { filter: blur(0); transform: translateY(0); }
+
+        .d1 { transition-delay: 0.08s; } .d2 { transition-delay: 0.16s; }
+        .d3 { transition-delay: 0.24s; } .d4 { transition-delay: 0.32s; }
+        .d5 { transition-delay: 0.40s; } .d6 { transition-delay: 0.48s; }
+        .d7 { transition-delay: 0.56s; }
+
+        /* ============ PRODUCT ART COLORS ============ */
+        .art-oud { background: linear-gradient(135deg, #2C1810, #4A2820, #6B3A30, #5C3320); }
+        .art-rose { background: linear-gradient(135deg, #4A1028, #6B1840, #8B2050, #A03060); }
+        .art-sandal { background: linear-gradient(135deg, #3D2B1F, #5C4033, #7A5A40, #D4A84B); }
+        .art-amber { background: linear-gradient(135deg, #4A3000, #6B4500, #8B6914, #D4A84B); }
+        .art-musk { background: linear-gradient(135deg, #E8E0D8, #D4C8B8, #C0B0A0, #EDE4D3); }
+        .art-bridal { background: linear-gradient(135deg, #8B6914, #D4A84B, #DAA520, #D4A84B); }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 1024px) {
+            .features-grid, .products-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 860px) {
+            .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+            .about-visual { max-width: 350px; margin: 0 auto; }
+        }
+        @media (max-width: 640px) {
+            .hero-title { font-size: 5rem; }
+            .hero-subtitle { font-size: 1.15rem; letter-spacing: 3px; }
+            .section-title { font-size: 2.3rem; }
+            .features-grid, .products-grid { grid-template-columns: 1fr; }
+            section { padding: 5rem 1.2rem; }
+            nav { padding: 0.8rem 1rem; }
+            .modal-body { padding: 1.5rem; }
+            .modal-title { font-size: 1.7rem; }
+            .social-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 400px) {
+            .hero-title { font-size: 3.8rem; }
+            .social-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Loader -->
+<div id="loader">
+    <img src="logo.png" alt="أثر" class="loader-logo">
+    <div class="loader-bar"></div>
+</div>
+
+<!-- Navigation -->
+<nav id="navbar">
+    <div class="nav-logo">
+        <img src="logo.png" alt="أثر">
+    </div>
+    <ul class="nav-center">
+        <li><a href="#hero">الرئيسية</a></li>
+        <li><a href="#features">ما يميزنا</a></li>
+        <li><a href="#products">منتجاتنا</a></li>
+        <li><a href="#about">من نحن</a></li>
+        <li><a href="#contact">تواصل معنا</a></li>
+    </ul>
+    <div class="nav-actions">
+        <button class="theme-toggle" onclick="toggleTheme()" aria-label="تبديل المظهر">
+            <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
+        </button>
+        <button class="hamburger" id="hamburgerBtn" onclick="toggleMobile()">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-overlay" id="mobileMenu">
+    <a href="#hero" onclick="closeMobile()">الرئيسية</a>
+    <a href="#features" onclick="closeMobile()">ما يميزنا</a>
+    <a href="#products" onclick="closeMobile()">منتجاتنا</a>
+    <a href="#about" onclick="closeMobile()">من نحن</a>
+    <a href="#contact" onclick="closeMobile()">تواصل معنا</a>
+</div>
+
+<!-- Hero Section -->
+<section class="hero" id="hero">
+    <canvas id="smokeCanvas"></canvas>
+    <div class="hero-content">
+        <div class="hero-ornament">✦&ensp;✦&ensp;✦</div>
+        <img src="logo.png" alt="أثر" class="hero-logo">
+        <p class="hero-subtitle">بـخـور&ensp;فـاخـر</p>
+        <div class="hero-line"></div>
+        <p class="hero-desc">نصنع لحظاتك بعبق الأصالة... حيث يتلاقى العود النادر مع فنّ العطارة التقليدية ليخلق أثراً لا يُنسى</p>
+        <a href="#products" class="hero-cta">اكتشف مجموعتنا</a>
+    </div>
+    <div class="hero-scroll-hint">
+        <span>اكتشف</span>
+        <div class="scroll-arrow"></div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section" id="features">
+    <div class="section-header">
+        <div class="section-ornament reveal rv-up">✦&ensp;✦&ensp;✦</div>
+        <h2 class="section-title reveal rv-up d1">ماذا يميزنا</h2>
+        <div class="section-divider reveal rv-up d2">
+            <span class="section-divider-line"></span>
+            <span class="section-divider-dot"></span>
+            <span class="section-divider-line"></span>
+        </div>
+        <p class="section-desc reveal rv-up d3">نلتزم بأعلى معايير الجودة والأصالة في كل قطعة بخور نقدمها لكم</p>
+    </div>
+    <div class="features-grid">
+        <div class="feature-card reveal rv-rotate d1">
+            <div class="feature-icon"><i class="bi bi-gem"></i></div>
+            <h3>مواد خام فاخرة</h3>
+            <p>نختار أجود أنواع العود والعنبر والمسك من أرقى المصادر حول العالم لنضمن لك تجربة عطرية استثنائية</p>
+        </div>
+        <div class="feature-card reveal rv-rotate d2">
+            <div class="feature-icon"><i class="bi bi-hand-thumbs-up"></i></div>
+            <h3>صناعة يدوية</h3>
+            <p>كل قطعة بخور تُصنع يدوياً بعناية فائقة على أيدي خبراء العطارة التقليدية بخبرة تمتد لعقود</p>
+        </div>
+        <div class="feature-card reveal rv-rotate d3">
+            <div class="feature-icon"><i class="bi bi-flower1"></i></div>
+            <h3>مكونات طبيعية</h3>
+            <p>جميع منتجاتنا من مكونات طبيعية ١٠٠٪ خالية من أي مواد كيميائية أو إضافات صناعية</p>
+        </div>
+        <div class="feature-card reveal rv-rotate d4">
+            <div class="feature-icon"><i class="bi bi-award"></i></div>
+            <h3>تجربة ملكية</h3>
+            <p>نقدم لك تجربة بخور تليق بالملوك، من التغليف الفاخر إلى العبير الذي يملأ أرجاء المكان</p>
+        </div>
+        <div class="feature-card reveal rv-rotate d5">
+            <div class="feature-icon"><i class="bi bi-truck"></i></div>
+            <h3>توصيل سريع</h3>
+            <p>نوصل طلبك إلى باب منزلك بعناية فائقة وتغليف محكم يحافظ على جودة المنتج وعبقه</p>
+        </div>
+        <div class="feature-card reveal rv-rotate d6">
+            <div class="feature-icon"><i class="bi bi-patch-check"></i></div>
+            <h3>ضمان الجودة</h3>
+            <p>نضمن لك جودة كل منتج ونقدم سياسة استبدال مرنة لضمان رضاك التام عن تجربتك</p>
+        </div>
+    </div>
+</section>
+
+<!-- Products Section -->
+<section class="products-section" id="products">
+    <div class="section-header">
+        <div class="section-ornament reveal rv-up">✦&ensp;✦&ensp;✦</div>
+        <h2 class="section-title reveal rv-up d1">منتجاتنا</h2>
+        <div class="section-divider reveal rv-up d2">
+            <span class="section-divider-line"></span>
+            <span class="section-divider-dot"></span>
+            <span class="section-divider-line"></span>
+        </div>
+        <p class="section-desc reveal rv-up d3">مجموعة منتقاة بعناية من أفخر أنواع البخور العربي الأصيل</p>
+    </div>
+    <div class="products-grid">
+        <div class="product-card reveal rv-blur d1" onclick="openModal(0)">
+            <div class="product-image">
+                <div class="product-art art-oud"><span class="product-art-icon">🪵</span></div>
+                <span class="product-badge">الأكثر مبيعاً</span>
+            </div>
+            <div class="product-info">
+                <h3>عود كمبودي ملكي</h3>
+                <p>عود كمبودي فاخر بنكهة عميقة وثابتة تدوم طويلاً</p>
+                <button class="product-btn">اكتشف القصة <i class="bi bi-arrow-left"></i></button>
+            </div>
+        </div>
+        <div class="product-card reveal rv-blur d2" onclick="openModal(1)">
+            <div class="product-image">
+                <div class="product-art art-rose"><span class="product-art-icon">🌹</span></div>
+            </div>
+            <div class="product-info">
+                <h3>معمول الورد الطائفي</h3>
+                <p>مزيج ساحر من دهن العود مع ورد الطائف الفاخر</p>
+                <button class="product-btn">اكتشف القصة <i class="bi bi-arrow-left"></i></button>
+            </div>
+        </div>
+        <div class="product-card reveal rv-blur d3" onclick="openModal(2)">
+            <div class="product-image">
+                <div class="product-art art-sandal"><span class="product-art-icon">🌿</span></div>
+            </div>
+            <div class="product-info">
+                <h3>صندل ميسور الهندي</h3>
+                <p>صندل هندي أصيل من غابات ميسور بعبق دافئ ومميز</p>
+                <button class="product-btn">اكتشف القصة <i class="bi bi-arrow-left"></i></button>
+            </div>
+        </div>
+        <div class="product-card reveal rv-blur d4" onclick="openModal(3)">
+            <div class="product-image">
+                <div class="product-art art-amber"><span class="product-art-icon">✨</span></div>
+                <span class="product-badge">جديد</span>
+            </div>
+            <div class="product-info">
+                <h3>العنبر الملكي</h3>
+                <p>عنبر أشهب نادر بتركيبة حصرية تفوح بالفخامة</p>
+                <button class="product-btn">اكتشف القصة <i class="bi bi-arrow-left"></i></button>
+            </div>
+        </div>
+        <div class="product-card reveal rv-blur d5" onclick="openModal(4)">
+            <div class="product-image">
+                <div class="product-art art-musk"><span class="product-art-icon" style="opacity:0.2">🤍</span></div>
+            </div>
+            <div class="product-info">
+                <h3>المسك الأبيض</h3>
+                <p>مسك أبيض صافي بنقاء استثنائي وثبات يدوم لأيام</p>
+                <button class="product-btn">اكتشف القصة <i class="bi bi-arrow-left"></i></button>
+            </div>
+        </div>
+        <div class="product-card reveal rv-blur d6" onclick="openModal(5)">
+            <div class="product-image">
+                <div class="product-art art-bridal"><span class="product-art-icon">👑</span></div>
+                <span class="product-badge">حصري</span>
+            </div>
+            <div class="product-info">
+                <h3>دخون العروس</h3>
+                <p>تركيبة حصرية خاصة بالأعراس والمناسبات السعيدة</p>
+                <button class="product-btn">اكتشف القصة <i class="bi bi-arrow-left"></i></button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section class="about-section" id="about">
+    <div class="section-header">
+        <div class="section-ornament reveal rv-up">✦&ensp;✦&ensp;✦</div>
+        <h2 class="section-title reveal rv-up d1">من نحن</h2>
+        <div class="section-divider reveal rv-up d2">
+            <span class="section-divider-line"></span>
+            <span class="section-divider-dot"></span>
+            <span class="section-divider-line"></span>
+        </div>
+    </div>
+    <div class="about-grid">
+        <div class="about-visual reveal rv-flip d2">
+            <div class="about-circles">
+                <div class="about-circle"></div>
+                <div class="about-circle"></div>
+                <div class="about-circle"></div>
+            </div>
+            <img src="logo.png" alt="أثر" class="about-visual-logo">
+        </div>
+        <div class="about-content">
+            <h3 class="reveal rv-left d2">قصتنا مع البخور</h3>
+            <p class="reveal rv-left d3">بدأت رحلتنا من شغف عميق بعالم العطور والبخور العربي الأصيل. نؤمن بأن البخور ليس مجرد رائحة، بل هو تجربة حسية متكاملة تحمل في طياتها تراث الأجداد وعبق التاريخ العريق.</p>
+            <p class="reveal rv-left d4">في أثر، نسعى لإحياء فنّ صناعة البخور التقليدي مع لمسة عصرية تناسب ذوق اليوم. نختار موادنا الخام من أفضل المصادر العالمية ونمزجها بأيدٍ خبيرة لنقدم لكم منتجات تترك أثراً لا يُمحى في الذاكرة والمكان.</p>
+            <div class="about-stats reveal rv-up d5">
+                <div class="stat-item">
+                    <div class="stat-number">+50</div>
+                    <div class="stat-label">منتج فاخر</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">+10K</div>
+                    <div class="stat-label">عميل سعيد</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">+5</div>
+                    <div class="stat-label">سنوات خبرة</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact-section" id="contact">
+    <div class="section-header">
+        <div class="section-ornament reveal rv-up">✦&ensp;✦&ensp;✦</div>
+        <h2 class="section-title reveal rv-up d1">تواصل معنا</h2>
+        <div class="section-divider reveal rv-up d2">
+            <span class="section-divider-line"></span>
+            <span class="section-divider-dot"></span>
+            <span class="section-divider-line"></span>
+        </div>
+        <p class="section-desc reveal rv-up d3">يسعدنا تواصلك معنا لأي استفسار أو طلب خاص</p>
+    </div>
+    <div class="contact-wrapper">
+        <p class="contact-desc reveal rv-up d3">تابعنا على منصات التواصل الاجتماعي وكن أول من يعرف عن أحدث منتجاتنا وعروضنا الحصرية. يمكنك الطلب مباشرة عبر الواتساب أو مراسلتنا على أي منصة</p>
+        <div class="social-grid">
+            <a class="social-card reveal rv-bounce d1" href="#" target="_blank">
+                <div class="social-icon-wrap ig-icon"><i class="bi bi-instagram"></i></div>
+                <h4>Instagram</h4>
+                <p>@athar_bakhoor</p>
+            </a>
+            <a class="social-card reveal rv-bounce d2" href="#" target="_blank">
+                <div class="social-icon-wrap tw-icon"><i class="bi bi-twitter-x"></i></div>
+                <h4>X</h4>
+                <p>@athar_bakhoor</p>
+            </a>
+            <a class="social-card reveal rv-bounce d3" href="#" target="_blank">
+                <div class="social-icon-wrap wa-icon"><i class="bi bi-whatsapp"></i></div>
+                <h4>WhatsApp</h4>
+                <p>اطلب الآن مباشرة</p>
+            </a>
+            <a class="social-card reveal rv-bounce d4" href="#" target="_blank">
+                <div class="social-icon-wrap sc-icon"><i class="bi bi-snapchat"></i></div>
+                <h4>Snapchat</h4>
+                <p>@athar_bakhoor</p>
+            </a>
+            <a class="social-card reveal rv-bounce d5" href="#" target="_blank">
+                <div class="social-icon-wrap tt-icon"><i class="bi bi-tiktok"></i></div>
+                <h4>TikTok</h4>
+                <p>@athar_bakhoor</p>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-logo">
+        <img src="logo.png" alt="أثر">
+    </div>
+    <div class="footer-links">
+        <a href="#hero">الرئيسية</a>
+        <a href="#features">ما يميزنا</a>
+        <a href="#products">منتجاتنا</a>
+        <a href="#about">من نحن</a>
+        <a href="#contact">تواصل معنا</a>
+    </div>
+    <p class="footer-copy">© 2026 أثر للبخور الفاخر — جميع الحقوق محفوظة</p>
+</footer>
+
+<!-- Product Modal -->
+<div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this)closeModal()">
+    <div class="modal">
+        <div class="modal-header-img" id="modalHeaderImg">
+            <button class="modal-close" onclick="closeModal()"><i class="bi bi-x-lg"></i></button>
+            <span class="modal-header-icon" id="modalHeaderIcon"></span>
+            <div class="modal-header-gradient"></div>
+        </div>
+        <div class="modal-body">
+            <h2 class="modal-title" id="modalTitle"></h2>
+            <div class="modal-category" id="modalCategory"></div>
+            <div class="modal-divider"></div>
+            <p class="modal-story" id="modalStory"></p>
+            <div class="modal-tags-title">المميزات</div>
+            <div class="modal-tags" id="modalTags"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+/* ============ DATA ============ */
+const products = [
+    {
+        name: 'عود كمبودي ملكي',
+        category: 'المجموعة الملكية',
+        categoryIcon: 'bi bi-award',
+        art: 'art-oud',
+        icon: '🪵',
+        story: 'من أعماق غابات كمبوديا المطيرة، حيث تنمو أشجار العود النادرة على مدى عقود طويلة، نختار لكم أجود أنواع العود الكمبودي. يُستخلص هذا العود بعناية فائقة من أشجار معمّرة يزيد عمرها عن خمسين عاماً، مما يمنحه عمقاً ونضجاً في الرائحة لا مثيل له. عند إشعاله، ينبعث منه عبير دافئ يمزج بين حلاوة العسل وعمق الأرض الرطبة، تاركاً أثراً يدوم في الذاكرة والمكان لساعات طويلة. يُعد هذا العود الخيار الأمثل لمن يبحث عن الأصالة والتفرد في كل تفصيلة من حياته.',
+        tags: ['كمبودي أصيل', 'عمر الشجرة +50 سنة', 'ثبات عالي', 'رائحة عميقة', 'تغليف فاخر']
+    },
+    {
+        name: 'معمول الورد الطائفي',
+        category: 'مجموعة الزهور',
+        categoryIcon: 'bi bi-star-fill',
+        art: 'art-rose',
+        icon: '🌹',
+        story: 'في مدينة الطائف، حيث تزدهر الورود في أحضان الجبال الشاهقة، يُقطف الورد الطائفي في ساعات الفجر الأولى حين تكون البتلات مثقلة بالندى والزيوت العطرية. نمزج هذا الورد النفيس مع دهن العود الأصيل ولمسة من المسك لنصنع معمولاً يأسر الحواس بتناغم فريد. رائحته تنقلك إلى حدائق الطائف المعلّقة، حيث يتعانق عبير الورد مع نسمات الجبل. هذا المعمول هو تعبير عن الأنوثة والرقة في أبهى صورها.',
+        tags: ['ورد طائفي أصيل', 'دهن عود طبيعي', 'مسك أبيض', 'صناعة يدوية', 'إصدار محدود']
+    },
+    {
+        name: 'صندل ميسور الهندي',
+        category: 'مجموعة الأخشاب',
+        categoryIcon: 'bi bi-tree',
+        art: 'art-sandal',
+        icon: '🌿',
+        story: 'من غابات ميسور في جنوب الهند، حيث ينمو أفخر أنواع خشب الصندل في العالم، نستورد هذا الخشب النادر الذي اشتهر بجودته الاستثنائية منذ آلاف السنين. يتميز صندل ميسور برائحته الكريمية الدافئة التي تبعث على الهدوء والسكينة. عند حرقه كبخور، ينشر سحابة عطرية ناعمة تملأ المكان بالدفء والطمأنينة، مما يجعله مثالياً لأوقات التأمل والاسترخاء وجلسات الضيافة الراقية.',
+        tags: ['صندل ميسور أصلي', 'خشب طبيعي 100%', 'رائحة كريمية', 'مهدئ للأعصاب', 'جودة استثنائية']
+    },
+    {
+        name: 'العنبر الملكي',
+        category: 'المجموعة النادرة',
+        categoryIcon: 'bi bi-gem',
+        art: 'art-amber',
+        icon: '✨',
+        story: 'العنبر الأشهب... كنز البحار الذي طالما بحث عنه الملوك والأمراء عبر التاريخ. تركيبتنا الحصرية من العنبر الملكي تجمع بين العنبر الأشهب النادر ولمسات من العود والمسك، مما يخلق عطراً يفوح بالرقي والفخامة المطلقة. هذا المنتج صُمم خصيصاً لمن يبحثون عن التميز والتفرد، فرائحته لا تُشبه شيئاً آخر وتبقى عالقة في الذاكرة والثياب لأيام طويلة.',
+        tags: ['عنبر أشهب نادر', 'تركيبة حصرية', 'ثبات استثنائي', 'إصدار محدود', 'هدية فاخرة']
+    },
+    {
+        name: 'المسك الأبيض',
+        category: 'مجموعة النقاء',
+        categoryIcon: 'bi bi-heart',
+        art: 'art-musk',
+        icon: '🤍',
+        story: 'المسك الأبيض هو جوهر النقاء والصفاء في عالم العطور العربية. نقدم لكم مسكاً أبيض بدرجة نقاء استثنائية، يُصنع بتقنيات تقليدية متوارثة عبر الأجيال. يتميز بخوره برائحة نظيفة ومنعشة تبعث على الراحة والانشراح. مثالي للاستخدام اليومي ولمن يفضلون الروائح الناعمة غير المُثقلة. ينشر في المكان أجواءً من النقاء والصفاء الروحي الذي يلامس القلب قبل الحواس.',
+        tags: ['مسك أبيض صافي', 'نقاء 100%', 'استخدام يومي', 'رائحة منعشة', 'مناسب للجميع']
+    },
+    {
+        name: 'دخون العروس',
+        category: 'مجموعة المناسبات',
+        categoryIcon: 'bi bi-heart-fill',
+        art: 'art-bridal',
+        icon: '👑',
+        story: 'تركيبة سرية توارثتها الأجيال، صُممت خصيصاً لتكون رفيقة أجمل اللحظات والمناسبات السعيدة. دخون العروس هو مزيج متناغم من أفخر أنواع العود مع الزعفران الإيراني والورد الدمشقي والمسك الأبيض، ينتج عنه رائحة ملكية تليق بليلة العمر. عند إشعاله، يرسم في الهواء لوحة عطرية ساحرة تجعل من كل لحظة ذكرى خالدة لا تُنسى أبداً.',
+        tags: ['تركيبة حصرية', 'زعفران إيراني', 'ورد دمشقي', 'مسك فاخر', 'تغليف هدايا']
+    }
+];
+
+/* ============ THEME ============ */
+let currentTheme = 'dark';
+function toggleTheme() {
+    currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', currentTheme);
+    document.getElementById('themeIcon').className = currentTheme === 'dark' ? 'bi bi-moon-stars-fill' : 'bi bi-sun-fill';
+}
+
+/* ============ MOBILE NAV ============ */
+function toggleMobile() {
+    const menu = document.getElementById('mobileMenu');
+    const btn = document.getElementById('hamburgerBtn');
+    menu.classList.toggle('active');
+    btn.classList.toggle('active');
+}
+function closeMobile() {
+    document.getElementById('mobileMenu').classList.remove('active');
+    document.getElementById('hamburgerBtn').classList.remove('active');
+}
+
+/* ============ NAVBAR SCROLL ============ */
+window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+/* ============ SMOOTH SCROLL ============ */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+        e.preventDefault();
+        const t = document.querySelector(a.getAttribute('href'));
+        if (t) t.scrollIntoView({ behavior: 'smooth' });
+    });
+});
+
+/* ============ PARALLAX HERO ============ */
+const heroContent = document.querySelector('.hero-content');
+const heroSection = document.querySelector('.hero');
+window.addEventListener('scroll', () => {
+    const s = window.scrollY;
+    if (s < window.innerHeight && heroContent) {
+        heroContent.style.transform = `translateY(${s * 0.25}px)`;
+        heroContent.style.opacity = Math.max(0, 1 - s / (window.innerHeight * 0.7));
+    }
+});
+
+/* ============ MODAL ============ */
+function openModal(i) {
+    const p = products[i];
+    document.getElementById('modalHeaderImg').className = 'modal-header-img ' + p.art;
+    document.getElementById('modalHeaderIcon').textContent = p.icon;
+    document.getElementById('modalTitle').textContent = p.name;
+    document.getElementById('modalCategory').innerHTML = `<i class="${p.categoryIcon}"></i> ${p.category}`;
+    document.getElementById('modalStory').textContent = p.story;
+    const tagsEl = document.getElementById('modalTags');
+    tagsEl.innerHTML = '';
+    p.tags.forEach(t => {
+        const span = document.createElement('span');
+        span.className = 'modal-tag';
+        span.textContent = t;
+        tagsEl.appendChild(span);
+    });
+    document.getElementById('modalOverlay').classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('active');
+    document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+/* ============ SCROLL REVEAL ============ */
+const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+        } else {
+            entry.target.classList.remove('visible');
+        }
+    });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+/* ============ SMOKE CANVAS ============ */
+const canvas = document.getElementById('smokeCanvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+
+function resize() {
+    canvas.width = canvas.parentElement.offsetWidth;
+    canvas.height = canvas.parentElement.offsetHeight;
+}
+
+class Smoke {
+    constructor() { this.init(); }
+    init() {
+        this.x = canvas.width * 0.5 + (Math.random() - 0.5) * 50;
+        this.y = canvas.height * 0.82 + Math.random() * 20;
+        this.sz = Math.random() * 18 + 6;
+        this.vy = -(Math.random() * 1.1 + 0.25);
+        this.vx = (Math.random() - 0.5) * 0.25;
+        this.o = Math.random() * 0.12 + 0.03;
+        this.mo = this.o;
+        this.life = 0;
+        this.ml = Math.random() * 220 + 100;
+        this.ws = Math.random() * 0.025 + 0.008;
+        this.wa = Math.random() * 1.8 + 0.4;
+        this.gr = Math.random() * 0.35 + 0.08;
+    }
+    update() {
+        this.life++;
+        this.y += this.vy;
+        this.x += this.vx + Math.sin(this.life * this.ws) * this.wa;
+        this.sz += this.gr;
+        const r = this.life / this.ml;
+        this.o = r < 0.12 ? this.mo * (r / 0.12) : r > 0.55 ? this.mo * (1 - (r - 0.55) / 0.45) : this.mo;
+        if (this.life >= this.ml || this.o <= 0.001) this.init();
+    }
+    draw() {
+        const isDark = currentTheme === 'dark';
+        const cr = isDark ? 212 : 139, cg = isDark ? 168 : 105, cb = isDark ? 75 : 20;
+        const g = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.sz);
+        g.addColorStop(0, `rgba(${cr},${cg},${cb},${this.o})`);
+        g.addColorStop(0.45, `rgba(${cr},${cg},${cb},${this.o * 0.5})`);
+        g.addColorStop(1, `rgba(${cr},${cg},${cb},0)`);
+        ctx.beginPath();
+        ctx.fillStyle = g;
+        ctx.arc(this.x, this.y, this.sz, 0, Math.PI * 2);
+        ctx.fill();
+    }
+}
+
+function initSmoke() {
+    resize();
+    particles = [];
+    const count = Math.min(90, Math.floor(canvas.width / 12));
+    for (let i = 0; i < count; i++) {
+        const p = new Smoke();
+        p.life = Math.random() * p.ml;
+        particles.push(p);
+    }
+}
+
+function animateSmoke() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const isDark = currentTheme === 'dark';
+    const cr = isDark ? 212 : 139, cg = isDark ? 168 : 105, cb = isDark ? 75 : 20;
+    const glow = ctx.createRadialGradient(canvas.width / 2, canvas.height * 0.84, 0, canvas.width / 2, canvas.height * 0.84, 70);
+    glow.addColorStop(0, `rgba(${cr},${cg},${cb},0.08)`);
+    glow.addColorStop(1, `rgba(${cr},${cg},${cb},0)`);
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => { p.update(); p.draw(); });
+    requestAnimationFrame(animateSmoke);
+}
+
+window.addEventListener('resize', () => { resize(); });
+initSmoke();
+animateSmoke();
+
+/* ============ LOADER ============ */
+window.addEventListener('load', () => {
+    setTimeout(() => document.getElementById('loader').classList.add('hidden'), 800);
+});
+</script>
+</body>
+</html>
